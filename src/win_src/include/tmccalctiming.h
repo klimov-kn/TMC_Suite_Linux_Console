@@ -503,7 +503,7 @@ public:
 	{
 		CString csName = csTplFile;
 		int i = csName.ReverseFind( '.' );
-		int j = csName.ReverseFind( '\\' );
+		int j = csName.ReverseFind( TMC_PATH_SEP );
 		if( ( i > 0 )&&( i > j ) ) csName = csName.Left( i );
 		csName += ".timing_";
 		csName += ( csKernel.Find( "_X" ) >= 0 ) ? "X_" : "H_";
