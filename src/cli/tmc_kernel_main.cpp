@@ -250,6 +250,20 @@ void RunAll1( CTmcRTHRectNode &cRectNode, const CString &csPath )
     SetRunExitCode( TMC_EXIT_OK );
 }
 
+/// @brief Ключ Windows-версии через косую черту (`/Arb`, `/GPU:0`) превращает в ключ через дефис.
+///
+/// В Linux с `/` начинается и полный путь к заданию, поэтому довод считается ключом, только если
+/// он целиком совпадает с ключом ядра и файла с таким именем нет — как в версии с окнами.
+/// @param[in,out] a довод командной строки
+void SlashKeyToDash( char *a )
+{
+    if( a[0] != '/' || ::access( a, F_OK ) == 0 ) return;
+    a[0] = '-';
+    if( IsKey( a, "Ar" ) || IsKey( a, "Arb" ) || IsKey( a, "d" ) || IsKey( a, "Time" ) ||
+        IsKey( a, "CPU" ) || IsGpuKey( a ) ) return;
+    a[0] = '/';
+}
+
 } // namespace
 
 /// @brief Точка входа: язык, ключи, проверка задания, расчёт, отчёт о времени, код завершения.
@@ -263,6 +277,8 @@ int main( int argc, char **argv )
     // Закрепляем числовую локаль явно, чтобы окружение (русская локаль —
     // запятая) не повлияло на выходные файлы.
     std::setlocale( LC_NUMERIC, "C" );
+
+    for( int i = 1; i < argc; i++ ) SlashKeyToDash( argv[i] );
 
     const char *exe = TMC_KERNEL_EXE;
     const char *pszTask = nullptr;
