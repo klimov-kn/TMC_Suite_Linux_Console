@@ -2,13 +2,13 @@
 
 <img src=".github/images/banner_en.png" alt="TMC Suite — electrodynamic simulation of planar structures" width="100%">
 
-# TMC Suite 2.0 — computation kernels for Linux
+# TMC Suite 2.1 — computation kernels for Linux
 
 **Scientific software package for electrodynamic simulation of planar structures**
 
 C++ · Linux (x64) · console, no graphics required
 
-**English** · [Русский](#tmc-suite-20--счётные-ядра-для-linux)
+**English** · [Русский](#tmc-suite-21--счётные-ядра-для-linux)
 
 </div>
 
@@ -25,6 +25,17 @@ The computational code is not rewritten. It is the source tree of the Windows ve
 `g++` as is; the MFC layer the kernels were wrapped in is replaced by a thin console entry point.
 Results stay compatible with the Windows version: a task calculated here opens in the Windows
 viewers, and the other way round.
+
+## What is new in 2.1
+
+- **ports in a dielectric and in plasma**: the kernels write the port medium to the `.t` file, so that TMCROS corrects the
+  multi-frequency S-matrix for it;
+- **touching and overlapping `MAGNETIC` walls** are computed as one wall; recompute the tasks with several touching walls;
+- **Windows paths in tasks** work: `#include inc\def.h`, signal files, ε tables and result names with a backslash, folder
+  names in any letter case;
+- **Windows keys**: `/Arb`, `/Ar`, `/d`, `/Time`, `/CPU`, `/GPU`, `/GPU:n` mean the same as with a hyphen.
+
+The same code as in the Windows edition 5.1. Full list: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What is new in 2.0
 
@@ -101,17 +112,17 @@ the kernels and the user manual in Russian and English.
 The archive:
 
 ```
-tar xzf tmc-suite-cli-2.0.0-linux-x86-64.tar.gz
-cd tmc-suite-cli-2.0.0
+tar xzf tmc-suite-cli-2.1.0-linux-x86-64.tar.gz
+cd tmc-suite-cli-2.1.0
 ./tmc_rth ~/work/task.tpl
 ```
 
 The AppImage — the same thing as a single file, handy for a compute node or a container:
 
 ```
-chmod +x TMC_Suite_CLI-2.0.0-x86_64.AppImage
-./TMC_Suite_CLI-2.0.0-x86_64.AppImage tmc_rth ~/work/task.tpl
-ln -s TMC_Suite_CLI-2.0.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/work/task.tpl
+chmod +x TMC_Suite_CLI-2.1.0-x86_64.AppImage
+./TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth ~/work/task.tpl
+ln -s TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/work/task.tpl
 ```
 
 Requirements: x64 and glibc 2.39 or newer — Ubuntu 24.04 LTS and compatible systems. No graphics
@@ -172,13 +183,13 @@ Apache License 2.0: see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 <img src=".github/images/banner_ru.png" alt="TMC Suite — электродинамическое моделирование планарных структур" width="100%">
 
-# TMC Suite 2.0 — счётные ядра для Linux
+# TMC Suite 2.1 — счётные ядра для Linux
 
 **Научный пакет для электродинамического моделирования планарных структур**
 
 C++ · Linux (x64) · консоль, графика не нужна
 
-[English](#tmc-suite-20--computation-kernels-for-linux) · **Русский**
+[English](#tmc-suite-21--computation-kernels-for-linux) · **Русский**
 
 </div>
 
@@ -195,6 +206,18 @@ C++ · Linux (x64) · консоль, графика не нужна
 есть; обёртка MFC, в которую были завёрнуты ядра, заменена тонкой консольной точкой входа.
 Результаты остаются совместимыми с версией для Windows: задание, посчитанное здесь, открывается в
 её просмотрщиках, и наоборот.
+
+## Что нового в 2.1
+
+- **порты в диэлектрике и плазме**: ядра пишут среду порта в файл `.t`, по ней TMCROS вносит поправку в многочастотную
+  S-матрицу;
+- **соприкасающиеся и перекрывающиеся стенки `MAGNETIC`** считаются как одна стенка; задания с несколькими
+  соприкасающимися стенками нужно пересчитать;
+- **пути Windows в заданиях** работают: `#include inc\def.h`, файлы сигнала, таблицы ε и имена результатов с обратной косой
+  чертой, имена папок в любом регистре;
+- **ключи Windows**: `/Arb`, `/Ar`, `/d`, `/Time`, `/CPU`, `/GPU`, `/GPU:n` значат то же, что через дефис.
+
+Код тот же, что в версии для Windows 5.1. Полный список — в [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Что нового в 2.0
 
@@ -271,17 +294,17 @@ tmc_rth --about
 Архив:
 
 ```
-tar xzf tmc-suite-cli-2.0.0-linux-x86-64.tar.gz
-cd tmc-suite-cli-2.0.0
+tar xzf tmc-suite-cli-2.1.0-linux-x86-64.tar.gz
+cd tmc-suite-cli-2.1.0
 ./tmc_rth ~/работа/задание.tpl
 ```
 
 Образ AppImage — то же самое одним файлом, удобно для счётного узла или контейнера:
 
 ```
-chmod +x TMC_Suite_CLI-2.0.0-x86_64.AppImage
-./TMC_Suite_CLI-2.0.0-x86_64.AppImage tmc_rth ~/работа/задание.tpl
-ln -s TMC_Suite_CLI-2.0.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/работа/задание.tpl
+chmod +x TMC_Suite_CLI-2.1.0-x86_64.AppImage
+./TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth ~/работа/задание.tpl
+ln -s TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/работа/задание.tpl
 ```
 
 Требования: x64 и glibc 2.39 или новее — Ubuntu 24.04 LTS и совместимые системы. Графические

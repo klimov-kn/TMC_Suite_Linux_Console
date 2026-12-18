@@ -7,6 +7,46 @@
 
 ---
 
+## [2.1.0] — 2026-12-18
+
+Перенесены изменения ядер версии для Windows 5.1 ([перечень дефектов
+190–205](https://github.com/klimov-kn/TMC_Suite/issues/24)); исправлены пути с обратной косой чертой.
+
+### Добавлено
+- Ключи в записи Windows: `/Ar`, `/Arb`, `/d`, `/Time`, `/CPU`, `/GPU`, `/GPU:n` — то же, что с дефисом. Если есть файл с таким
+  именем, он считается файлом задания.
+
+### Исправлено
+- **Ядра:** две стенки `MAGNETIC`, которые соприкасаются или перекрываются, считаются как одна стенка. Раньше фаза
+  отражения в общем углу была неверна, часть расчётов расходилась. **Задания с несколькими соприкасающимися стенками
+  нужно пересчитать** (дефект 191 версии для Windows).
+- **Ядра:** в файл `.t` пишется среда порта (диэлектрик, плазма, подмагниченная плазма, параметр W, плоская волна), по ней
+  TMCROS вносит поправку в многочастотную S-матрицу (дефект 190 версии для Windows).
+- **Пути с обратной косой чертой в задании.** `#include inc\def.h`, файл сигнала `[inc\s]`, таблица ε и имя результата
+  `FILE res\wg` работают так же, как в Windows; регистр букв в именах папок не важен. Раньше `#include` и сигнал не
+  открывались, а результат молча записывался в файл с косой чертой в имени.
+- Полный путь к файлу сигнала (`[/home/…]`) больше не дополняется папкой задания.
+
+### Совместимость
+- 56 проверочных заданий на процессоре: коды возврата те же, что у Windows-версии 5.1, файлы совпадают побайтно или до
+  последних разрядов. 24 задания на OpenCL через pocl совпадают с расчётом на процессоре; на настоящей видеокарте под
+  Linux версия не запускалась.
+
+### English
+
+The kernels follow the Windows edition 5.1.
+
+**Added:** keys in the Windows form (`/Arb`, `/Time`, `/GPU:n` and others).
+
+**Fixed:** touching and overlapping `MAGNETIC` walls are computed as one wall — **recompute the tasks with several
+touching walls** (defect 191 of the Windows edition); the multi-frequency S-matrix correction takes the port medium
+into account (190); backslash paths in tasks work (`#include`, signal files, ε tables, result names), in any letter
+case of the folder names; a full path to a signal file is no longer prefixed with the task folder.
+
+**Compatibility:** 56 test tasks match the Windows edition 5.1. Not run on a real video card under Linux yet.
+
+---
+
 ## [2.0.0] — 2026-10-30
 
 Счётные ядра приведены к текущей версии для Windows — со всеми её исправлениями.
