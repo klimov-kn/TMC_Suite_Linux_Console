@@ -15,6 +15,7 @@
 #include <malloc.h>
 #include "pl_iofor.h"
 #include "tmcgpuh.h"	// GPU
+#include <tmcmagwalls.h>	// defect 191
 
 /// Сетка на видеокарте на время `RunKernel` (одна на процесс; см. `tmcgpuh.h`).
 static CTmcGpuH g_cGpuH;	// GPU: the grid on the video card while RunKernel runs
@@ -986,6 +987,7 @@ void CTmcRTHRectNode::InitDielArray( void )
 	m_cTiming.cur.nBlocks = nDiel;				// TIMING
 	__int64 qTm = TmcTimingNow();				// TIMING
 	SetDielTopology();
+	if( !IsError() ) TmcJoinMagneticWalls( pcNodeDiel, nDiel );	// defect 191: walls that touch or overlap
 	m_cTiming.Add( TMCT_BLOCKGEOM, qTm );			// TIMING
 	qTm = TmcTimingNow();						// TIMING
 	SetDielInNodeList();
@@ -2123,6 +2125,16 @@ void CTmcRTHRectNode::PutPortInfo( void )
 			pcNodeDiel[i].GetWidthWaveg(),
 			cParam.rFreq,
 			pcNodeDiel[i].IsSignalFromFile() ? 1 : 0 );
+		//  defect 190: the medium of the port - plane wave 1/0, stub by W, node stub, branches of B (sum, ratio),
+		//  even 1/0. Only for a multi-frequency file and only when the port is not a plain one in the
+		//  vacuum: the other .t files stay as they were, the old programs read the first five numbers.
+		if( nWide > 0 )
+		{
+			int nPlane, nEven;
+			double dW, dY[3];
+			if( pcNodeDiel[i].GetPortMedium( prYNode, nX, nNumNode, &nPlane, &dW, dY, &nEven ) )
+				fprintf( fp, " %d %.17lg %.17lg %.17lg %.17lg %d", nPlane, dW, dY[0], dY[1], dY[2], nEven );
+		};
 	};
 	return;		// T-5: the file stays open
 }
