@@ -322,7 +322,7 @@ private:
 	/// @brief Разбирает `CIRCLE_STAT_Y` (а также `CIRCLE_STAT_S`) — потери в кольцевом секторе.
 	/// @param[in,out] cError  ошибка разбора
 	/// @param[in]     pcParam параметры шага
-	void ReadCircleStatY( CTmcLibError &cError, CTmcRTH_IndanParam * pcParam );   // A-11
+	void ReadCircleStatY( CTmcLibError &cError, CTmcRTH_IndanParam * pcParam );
 	/// @brief Общая часть разбора кольцевого сектора.
 	///
 	/// Параметры: значение или METAL/MAGNETIC/ABSORBER; Rmin; Rmax (`LONG_UNIT`,
@@ -347,7 +347,7 @@ private:
 	/// @brief Разбирает `POLYGON_STAT_Y` (а также `POLYGON_STAT_S`) — потери в многоугольнике.
 	/// @param[in,out] cError  ошибка разбора
 	/// @param[in]     pcParam параметры шага
-	void ReadPolygonStatY( CTmcLibError &cError, CTmcRTH_IndanParam * pcParam );   // A-11
+	void ReadPolygonStatY( CTmcLibError &cError, CTmcRTH_IndanParam * pcParam );
 	/// @brief Общая часть разбора многоугольника: значение, затем строки `L x; y;` (`LONG_UNIT`).
 	/// @param[in,out] cError  ошибка: меньше трёх вершин, неверная строка вершины
 	/// @param[in]     pcParam параметры шага

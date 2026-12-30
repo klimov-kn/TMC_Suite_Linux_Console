@@ -16,7 +16,7 @@ C++ · Linux (x64) · console, no graphics required
 
 ## Overview
 
-**TMC Suite** is an authorial scientific software package by **K. N. Klimov** for electrodynamic
+**TMC Suite** is a scientific software package for electrodynamic
 computation and visualization of planar structures (H-polarization and X-mode). This repository is
 the **Linux port of the computation kernels**: the solvers alone, without windows, for machines
 that have nothing but a terminal — a compute server, a cluster node, a container.
@@ -28,7 +28,7 @@ viewers, and the other way round.
 
 ## What is new in 2.2
 
-- **Port for a set of frequencies** (multiplexer, scheme by K. N. Klimov). A set of tones from a `.sig` file is computed in one run, and the port
+- **Port for a set of frequencies** (multiplexer). A set of tones from a `.sig` file is computed in one run, and the port
   is matched at every tone. It turns on by itself; pulses and single-frequency tasks are computed as before.
 - **Ideal absorber** `ABSORBER_IDEAL`: no reflection at any angle of incidence (below 0.1 % up to 80° with 8 grid steps).
 - **Field sensors**: the `SENSOR` line writes the field at a point, on a line or on an arc.
@@ -110,7 +110,7 @@ tmc_rth --about
 
 ![About in the terminal](.github/images/about_en.png)
 
-Version, system, author and his pages, website, where the manual is. `tmc_rth --manual` opens the
+Version, system, links, website, where the manual is. `tmc_rth --manual` opens the
 PDF manual; in a terminal without a desktop it prints the text. `--lang=ru` or `--lang=en` sets the
 language of messages.
 
@@ -176,10 +176,8 @@ Everything is on the website:
 - [user manual](https://www.tamic.ru/docs/user-manual/index.html);
 - [code documentation](https://www.tamic.ru/docs/code/index.html).
 
-## Author & links
+## Links
 
-- **Author of the scientific code:** K. N. Klimov
-- **Porting, build and documentation:** M. S. Matsayan
 - **Website:** [www.tamic.ru](https://www.tamic.ru)
 
 ## License
@@ -207,7 +205,7 @@ C++ · Linux (x64) · консоль, графика не нужна
 
 ## О пакете
 
-**TMC Suite** — авторский научный пакет **К. Н. Климова** для электродинамического расчёта и
+**TMC Suite** — научный пакет для электродинамического расчёта и
 визуализации планарных структур (H-поляризация и X-мода). В этом репозитории — **перенос счётных
 ядер на Linux**: только расчёт, без окон, для машин, где есть лишь терминал: счётного сервера,
 узла кластера, контейнера.
@@ -219,7 +217,7 @@ C++ · Linux (x64) · консоль, графика не нужна
 
 ## Что нового в 2.2
 
-- **Порт для набора частот** (мультиплексор, схема К. Н. Климова). Набор тонов из файла `.sig` считается за один прогон, и порт согласован
+- **Порт для набора частот** (мультиплексор). Набор тонов из файла `.sig` считается за один прогон, и порт согласован
   на каждом тоне. Включается сам; импульсы и одночастотные задания считаются как раньше.
 - **Идеальный поглотитель** `ABSORBER_IDEAL`: не отражает под любым углом (меньше 0,1 % до 80° при 8 шагах сетки).
 - **Датчики поля**: строка `SENSOR` записывает поле в точке, на линии или на дуге.
@@ -302,7 +300,7 @@ tmc_rth --about
 
 ![«О программе» в терминале](.github/images/about_ru.png)
 
-Версия, система, автор и его страницы, сайт, где лежит руководство. `tmc_rth --manual` открывает
+Версия, система, ссылки, сайт, где лежит руководство. `tmc_rth --manual` открывает
 руководство в PDF, в терминале без графики — выводит текст. `--lang=ru` или `--lang=en` задаёт язык
 сообщений.
 
@@ -370,8 +368,6 @@ tmc_rth [ключи] <задание.tpl>
 
 ## Авторы и ссылки
 
-- **Автор научного кода:** К. Н. Климов
-- **Портирование, сборка, документация:** М. С. Мацаян
 - **Сайт:** [www.tamic.ru](https://www.tamic.ru)
 
 ## Лицензия

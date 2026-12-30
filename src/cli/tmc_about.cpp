@@ -38,14 +38,14 @@ const char kManualFile[] = "TMC_Suite_User_Manual.pdf";
 /// Имя файла английского руководства в поставке.
 const char kManualFileEn[] = "TMC_Suite_User_Manual_EN.pdf";
 
-/// Страница автора.
+/// Страница проекта на GitHub.
 struct ProfileLink
 {
     const char *name;   ///< Название сайта.
     const char *url;    ///< Адрес страницы.
 };
 
-/// Страницы автора в «О программе».
+/// Ссылки в «О программе».
 const ProfileLink kProfiles[] = {
     { "GitHub",       "https://github.com/klimov-kn" },
     { "LinkedIn",     "https://www.linkedin.com/in/konstantinklimov" },
@@ -53,7 +53,7 @@ const ProfileLink kProfiles[] = {
     { "eLibrary",     "https://www.elibrary.ru/author_items.asp?authorid=121878" },
 };
 
-/// Название и назначение ядра — из окна «О программе» (по авторской документации).
+/// Название и назначение ядра — из окна «О программе» (по документации пакета).
 struct KernelInfo
 {
     const char *name;            ///< Название.
@@ -656,7 +656,7 @@ void TmcPrintAbout( void )
     box.Blank();
     box.Sep();
 
-    // Автор и его страницы.
+    // Правообладатель и ссылки.
     box.Blank();
     box.Add( Line{ Seg{ "  ", S_TEXT, "" }, Seg{ T( "АВТОР", "AUTHOR" ), S_CAPTION, "" } } );
     box.Add( Line{ Seg{ "  ", S_TEXT, "" }, Seg{ T( "К. Н. Климов", "K. N. Klimov" ), S_TITLE, "" },
