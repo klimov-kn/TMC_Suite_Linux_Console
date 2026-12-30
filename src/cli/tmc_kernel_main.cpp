@@ -11,6 +11,7 @@
 #include <tmcrthrectnode.h>    // CTmcRTHRectNode — вычислительный класс ядра
 #include <pl_iofor.h>          // TMC_EXIT_*, ConsolePrint
 
+#include "taskreport.h"        // проверка всего задания до расчёта
 #include "tmc_about.h"
 
 #include <cerrno>
@@ -135,8 +136,9 @@ std::string FullPath( const char *path )
 
 /// @brief Все шаги задания по порядку: то же, что `CPlanRT_HDoc::RunAll1()` Windows-версии.
 ///
-/// Ошибка задания прерывает расчёт (код 1). Ошибка шага не прерывает свип: S-матрица
-/// шага в `.s` нулевая, считается следующий шаг, в конце — перечень первых 10 таких шагов и код 2.
+/// Задание проверяется целиком до расчёта: все ошибки печатаются сразу, с местом в файле и советом.
+/// Шаг с ошибкой в задании пропускается, остальные считаются, в конце — код 1. Ошибка расчёта шага
+/// тоже не прерывает свип: S-матрица шага в `.s` нулевая, в конце — перечень первых 10 таких шагов и код 2.
 /// @param[in,out] cRectNode счётное ядро
 /// @param[in] csPath полный путь к заданию
 void RunAll1( CTmcRTHRectNode &cRectNode, const CString &csPath )
@@ -144,6 +146,8 @@ void RunAll1( CTmcRTHRectNode &cRectNode, const CString &csPath )
     CString csBuf;
     int i, n;
     int nErrStep = 0;           // шаги, посчитанные с ошибкой
+    int nSkip = 0;              // шаги с ошибкой в задании: пропускаются, остальные считаются
+    CString csSkip;
     nStep = 1;
     CString csErrFirst, csErrSteps;
 
@@ -151,12 +155,13 @@ void RunAll1( CTmcRTHRectNode &cRectNode, const CString &csPath )
 
     __int64 qTmPr = TmcTimingNow();                                 // TIMING
     n = cRectNode.GetNStepMax( csPath ) + 1;
+    const int nTaskErr = TmcReportTaskErrors( csPath, nStep );
     cRectNode.GetTiming().qRunPrepr += TmcTimingNow() - qTmPr;      // TIMING
 
     // ошибка препроцессора или нет #STEP в .tpl — считать нечего
     if( cRectNode.IsError() )
     {
-        ConsolePrint( "ERROR in .tpl: %s", (LPCTSTR)cRectNode.GetErrorMessage() );
+        if( nTaskErr == 0 ) ConsolePrint( "ERROR in .tpl: %s", (LPCTSTR)cRectNode.GetErrorMessage() );
         SetRunExitCode( TMC_EXIT_TPL_ERROR );
         return;
     };
@@ -181,10 +186,21 @@ void RunAll1( CTmcRTHRectNode &cRectNode, const CString &csPath )
         cRectNode.ReadData( csPath, nStep );
         if( cRectNode.IsError() )
         {
-            ConsolePrint( "ERROR in .tpl (step %d of %d): %s", nStep, n - 1,
-                (LPCTSTR)cRectNode.GetErrorMessage() );
-            SetRunExitCode( TMC_EXIT_TPL_ERROR );
-            return;
+            // Нули в .s — как при ошибке расчёта; код 1 — в конце.
+            if( !TmcTaskStepHasError( nStep ) )
+                ConsolePrint( "ERROR in .tpl (step %d of %d): %s", nStep, n - 1, (LPCTSTR)cRectNode.GetErrorMessage() );
+            const int nZero = cRectNode.PutSmatrixZeroSkipped();
+            ConsolePrint( "Step %d of %d: SKIPPED because of the error in .tpl%s", nStep, n - 1,
+                ( nZero > 0 ) ? " - the S-matrix of this step is zeros in the .s" :
+                ( ( nZero < 0 ) ? " - zeros could not be written to the .s" : "" ) );
+            if( nSkip < 10 )
+            {
+                CString csS;
+                csS.Format( "%s%d", ( nSkip > 0 ) ? ", " : "", nStep );
+                csSkip += csS;
+            };
+            nSkip++;
+            continue;
         };
 
         ConsolePrint( "Step %d of %d: start", nStep, n - 1 );
@@ -236,6 +252,22 @@ void RunAll1( CTmcRTHRectNode &cRectNode, const CString &csPath )
         ConsolePrint( "Step %d of %d: done", nStep, n - 1 );
     };
 
+    // Итог: шаги с ошибкой в задании пропущены — код 1, сколько посчитано и какие нет.
+    if( nSkip > 0 )
+    {
+        csBuf.Format( "Calculated %d of %d steps, skipped because of errors in the task: %s%s",
+            n - 1 - nSkip - nErrStep, n - 1, (LPCTSTR)csSkip, ( nSkip > 10 ) ? ", ..." : "" );
+        if( nErrStep > 0 )
+        {
+            CString csS;
+            csS.Format( "; errors in the calculation: %s%s", (LPCTSTR)csErrSteps, ( nErrStep > 10 ) ? ", ..." : "" );
+            csBuf += csS;
+        };
+        ConsolePrint( "%s", (LPCTSTR)csBuf );
+        PutTrace( csBuf );
+        SetRunExitCode( TMC_EXIT_TPL_ERROR );
+        return;
+    };
     // Итог: были шаги с ошибкой — код 2 и перечень первых 10 таких шагов; иначе код 0.
     if( nErrStep > 0 )
     {

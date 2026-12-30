@@ -156,6 +156,18 @@ public:
         if (n > len) n = len;
         return CString(std::string(m_p, size_t(n)).c_str());
     }
+    CString Right(int n) const
+    {
+        const int len = GetLength();
+        return CString(m_p + (n >= len ? 0 : len - (n < 0 ? 0 : n)));
+    }
+    CString Mid(int first, int n = -1) const
+    {
+        const int len = GetLength();
+        if (first < 0) first = 0;
+        if (first > len) first = len;
+        return CString(n < 0 || n > len - first ? std::string(m_p + first).c_str() : std::string(m_p + first, size_t(n)).c_str());
+    }
     int Replace(const char* from, const char* to)
     {
         const size_t nf = from ? std::strlen(from) : 0;
@@ -175,6 +187,9 @@ public:
     friend CString operator+(const CString& a, const CString& b) { CString r(a); r += b; return r; }
 
     bool operator!=(const char* s) const { return std::strcmp(m_p, s ? s : "") != 0; }
+    bool operator==(const char* s) const { return std::strcmp(m_p, s ? s : "") == 0; }   // иначе сравнились бы адреса
+    bool operator==(const CString& o) const { return std::strcmp(m_p, o.m_p) == 0; }
+    bool operator!=(const CString& o) const { return std::strcmp(m_p, o.m_p) != 0; }
 
 private:
     static char* tmc_cstr_empty()

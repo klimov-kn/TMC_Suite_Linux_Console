@@ -63,7 +63,7 @@ tmc_add_library(prepr prepr FILES
 
 tmc_add_library(TMCIndan tmcindan FILES
     fieldintegrated.cpp tmcrth_bolcklist.cpp tmcrth_indan.cpp tmcrth_indanoutput.cpp
-    tmcrth_indanparam.cpp tmcrth_indantopology.cpp)
+    tmcrth_indanparam.cpp tmcrth_indantopology.cpp tmcsensor.cpp tmctaskcheck.cpp)
 
 target_link_libraries(prepr    PUBLIC TMCLibError)
 target_link_libraries(TMCIndan PUBLIC prepr exprint TMCLibError)
@@ -91,12 +91,15 @@ function(tmc_add_kernel name kernel_dir mode)
       ${CMAKE_CURRENT_SOURCE_DIR}/cli/tmc_kernel_main.cpp
       ${CMAKE_CURRENT_SOURCE_DIR}/cli/tmc_kernel_console.cpp
       ${CMAKE_CURRENT_SOURCE_DIR}/cli/tmc_about.cpp
+      ${CMAKE_CURRENT_SOURCE_DIR}/cli/taskreport.cpp        # проверка всего задания
+      ${CMAKE_CURRENT_SOURCE_DIR}/cli/errorhelp.cpp         # место ошибки в задании
+      ${CMAKE_CURRENT_SOURCE_DIR}/cli/errorhelp_table.cpp   # что случилось и как исправить
       ${TMC_COMPAT}/tmc_textmode.cpp)
   # Каталог ядра идёт перед общим: у H и X свои pl_iofor.h и tmc*.h.
   target_include_directories(${name} PRIVATE
-      ${KDIR} ${TMC_INCLUDE} ${WIN_SRC}/viewers/tmcrtout ${CMAKE_CURRENT_SOURCE_DIR}/cli)
+      ${KDIR} ${TMC_INCLUDE} ${WIN_SRC}/viewers/tmcrtout ${CMAKE_CURRENT_SOURCE_DIR}/cli ${TMC_COMPAT}/include/qtlite)
   target_compile_options(${name} PRIVATE ${TMC_WIN_SRC_FLAGS})
-  target_compile_definitions(${name} PRIVATE TMC_KERNEL_MODE="${mode}" TMC_KERNEL_EXE="${name}")
+  target_compile_definitions(${name} PRIVATE TMC_KERNEL_MODE="${mode}" TMC_KERNEL_EXE="${name}" TMC_QTLITE)
   target_link_libraries(${name} PRIVATE ${TMC_LINK})
 endfunction()
 

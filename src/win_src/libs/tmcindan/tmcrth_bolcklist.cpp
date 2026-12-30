@@ -784,6 +784,10 @@ void CTmcRTH_BlockList::ReadRectStat_1( CTmcLibError &cError, CTmcRTH_IndanParam
 	{
 		nType = CTMCRTH_BLCKNTYPE_ABSORBER;
 	};
+	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEIDEAL) == 0 )
+	{
+		nType = CTMCRTH_BLCKNTYPE_IDEAL;
+	};
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEMAG) == 0 )
 	{
 		nType = CTMCRTH_BLCKNTYPE_MAGNETIC;
@@ -1103,6 +1107,10 @@ void CTmcRTH_BlockList::ReadCircleStat_1( CTmcLibError &cError, CTmcRTH_IndanPar
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEABS) == 0 )
 	{
 		nType = CTMCRTH_BLCKNTYPE_ABSORBER;
+	};
+	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEIDEAL) == 0 )
+	{
+		nType = CTMCRTH_BLCKNTYPE_IDEAL;
 	};
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEMAG) == 0 )
 	{
@@ -1509,6 +1517,10 @@ void CTmcRTH_BlockList::ReadPolygonStat_1( CTmcLibError &cError, CTmcRTH_IndanPa
 	{
 		nType = CTMCRTH_BLCKNTYPE_ABSORBER;
 	};
+	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEIDEAL) == 0 )
+	{
+		nType = CTMCRTH_BLCKNTYPE_IDEAL;
+	};
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEMAG) == 0 )
 	{
 		nType = CTMCRTH_BLCKNTYPE_MAGNETIC;
@@ -1643,6 +1655,10 @@ void CTmcRTH_BlockList::ReadRectMove( CTmcLibError &cError, CTmcRTH_IndanParam *
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEABS) == 0 )
 	{
 		nType = CTMCRTH_BLCKNTYPE_ABSORBER;
+	};
+	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEIDEAL) == 0 )
+	{
+		nType = CTMCRTH_BLCKNTYPE_IDEAL;
 	};
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEMAG) == 0 )
 	{
@@ -1882,6 +1898,10 @@ void CTmcRTH_BlockList::ReadCircleMove( CTmcLibError &cError, CTmcRTH_IndanParam
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEABS) == 0 )
 	{
 		nType = CTMCRTH_BLCKNTYPE_ABSORBER;
+	};
+	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEIDEAL) == 0 )
+	{
+		nType = CTMCRTH_BLCKNTYPE_IDEAL;
 	};
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEMAG) == 0 )
 	{
@@ -2183,6 +2203,10 @@ void CTmcRTH_BlockList::ReadPolygonMove( CTmcLibError &cError, CTmcRTH_IndanPara
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEABS) == 0 )
 	{
 		nType = CTMCRTH_BLCKNTYPE_ABSORBER;
+	};
+	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEIDEAL) == 0 )
+	{
+		nType = CTMCRTH_BLCKNTYPE_IDEAL;
 	};
 	if( strcmp( csEpsExpr, CTMCRTH_INDANBLCK_TYPEMAG) == 0 )
 	{
