@@ -2,7 +2,7 @@
 
 <img src=".github/images/banner_en.png" alt="TMC Suite — electrodynamic simulation of planar structures" width="100%">
 
-# TMC Suite 2.1 — computation kernels for Linux
+# TMC Suite 2.2 — computation kernels for Linux
 
 **Scientific software package for electrodynamic simulation of planar structures**
 
@@ -25,6 +25,16 @@ The computational code is not rewritten. It is the source tree of the Windows ve
 `g++` as is; the MFC layer the kernels were wrapped in is replaced by a thin console entry point.
 Results stay compatible with the Windows version: a task calculated here opens in the Windows
 viewers, and the other way round.
+
+## What is new in 2.2
+
+- **Port for a set of frequencies** (multiplexer, scheme by K. N. Klimov). A set of tones from a `.sig` file is computed in one run, and the port
+  is matched at every tone. It turns on by itself; pulses and single-frequency tasks are computed as before.
+- **Ideal absorber** `ABSORBER_IDEAL`: no reflection at any angle of incidence (below 0.1 % up to 80° with 8 grid steps).
+- **Field sensors**: the `SENSOR` line writes the field at a point, on a line or on an arc.
+- **Errors in a task** are reported all at once, with the file, the line and advice.
+
+The same code as in the Windows edition 5.2. Full list: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What is new in 2.1
 
@@ -112,17 +122,17 @@ the kernels and the user manual in Russian and English.
 The archive:
 
 ```
-tar xzf tmc-suite-cli-2.1.0-linux-x86-64.tar.gz
-cd tmc-suite-cli-2.1.0
+tar xzf tmc-suite-cli-2.2.0-linux-x86-64.tar.gz
+cd tmc-suite-cli-2.2.0
 ./tmc_rth ~/work/task.tpl
 ```
 
 The AppImage — the same thing as a single file, handy for a compute node or a container:
 
 ```
-chmod +x TMC_Suite_CLI-2.1.0-x86_64.AppImage
-./TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth ~/work/task.tpl
-ln -s TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/work/task.tpl
+chmod +x TMC_Suite_CLI-2.2.0-x86_64.AppImage
+./TMC_Suite_CLI-2.2.0-x86_64.AppImage tmc_rth ~/work/task.tpl
+ln -s TMC_Suite_CLI-2.2.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/work/task.tpl
 ```
 
 Requirements: x64 and glibc 2.39 or newer — Ubuntu 24.04 LTS and compatible systems. No graphics
@@ -183,7 +193,7 @@ Apache License 2.0: see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 <img src=".github/images/banner_ru.png" alt="TMC Suite — электродинамическое моделирование планарных структур" width="100%">
 
-# TMC Suite 2.1 — счётные ядра для Linux
+# TMC Suite 2.2 — счётные ядра для Linux
 
 **Научный пакет для электродинамического моделирования планарных структур**
 
@@ -206,6 +216,16 @@ C++ · Linux (x64) · консоль, графика не нужна
 есть; обёртка MFC, в которую были завёрнуты ядра, заменена тонкой консольной точкой входа.
 Результаты остаются совместимыми с версией для Windows: задание, посчитанное здесь, открывается в
 её просмотрщиках, и наоборот.
+
+## Что нового в 2.2
+
+- **Порт для набора частот** (мультиплексор, схема К. Н. Климова). Набор тонов из файла `.sig` считается за один прогон, и порт согласован
+  на каждом тоне. Включается сам; импульсы и одночастотные задания считаются как раньше.
+- **Идеальный поглотитель** `ABSORBER_IDEAL`: не отражает под любым углом (меньше 0,1 % до 80° при 8 шагах сетки).
+- **Датчики поля**: строка `SENSOR` записывает поле в точке, на линии или на дуге.
+- **Ошибки в задании** сообщаются все сразу, с файлом, строкой и советом.
+
+Код тот же, что в версии для Windows 5.2. Полный список — в [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Что нового в 2.1
 
@@ -294,17 +314,17 @@ tmc_rth --about
 Архив:
 
 ```
-tar xzf tmc-suite-cli-2.1.0-linux-x86-64.tar.gz
-cd tmc-suite-cli-2.1.0
+tar xzf tmc-suite-cli-2.2.0-linux-x86-64.tar.gz
+cd tmc-suite-cli-2.2.0
 ./tmc_rth ~/работа/задание.tpl
 ```
 
 Образ AppImage — то же самое одним файлом, удобно для счётного узла или контейнера:
 
 ```
-chmod +x TMC_Suite_CLI-2.1.0-x86_64.AppImage
-./TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth ~/работа/задание.tpl
-ln -s TMC_Suite_CLI-2.1.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/работа/задание.tpl
+chmod +x TMC_Suite_CLI-2.2.0-x86_64.AppImage
+./TMC_Suite_CLI-2.2.0-x86_64.AppImage tmc_rth ~/работа/задание.tpl
+ln -s TMC_Suite_CLI-2.2.0-x86_64.AppImage tmc_rth && ./tmc_rth ~/работа/задание.tpl
 ```
 
 Требования: x64 и glibc 2.39 или новее — Ubuntu 24.04 LTS и совместимые системы. Графические
